@@ -73,6 +73,9 @@ window.PORTFOLIO_UI = {
     secShots: "Capturas",
     memoria: "Ver el TFG en el Archivo Digital UPM",
     memoriaRead: "Ver el TFG en el Archivo Digital UPM",
+    liveSite: "Ver la web en vivo",
+    liveSiteRead: "Ver la web en vivo (a-critical-mind.onrender.com)",
+    liveNote: "Está alojada en un plan gratuito: si nadie la ha visitado en un rato, el servidor puede tardar alrededor de un minuto en despertar.",
     secDegree: "Titulación",
     degreeText: "Grado en Ingeniería Informática por la Universidad Politécnica de Madrid (2022–2026).",
     thesis: "Trabajo de Fin de Grado",
@@ -138,7 +141,7 @@ window.PORTFOLIO_UI = {
     applyLines: [
       "module.perfil.sobre_mi: Creating…",
       "module.formacion.grado_ingenieria: Creation complete [2026]",
-      "module.proyectos.a_critical_mind: Creation complete [MVP]",
+      "module.proyectos.a_critical_mind: Creation complete [en producción]",
       "module.experiencia.cientifico_datos: Creation complete [06/2026]",
       "module.proyectos.demand_forecast: Creation complete [4 pipelines]",
       "module.experiencia.arquitecto_cloud_jr: Still creating… [en curso]",
@@ -154,7 +157,7 @@ window.PORTFOLIO_UI = {
   <span class="c-cmd">open</span> &lt;recurso&gt;     abre la ficha (p. ej. open demand-forecast)
   <span class="c-cmd">stack</span>              tecnologías
   <span class="c-cmd">contacto</span>           datos de contacto (alias: terraform output)
-  <span class="c-cmd">cv</span> · <span class="c-cmd">tfg</span>           documentos
+  <span class="c-cmd">cv</span> · <span class="c-cmd">tfg</span> · <span class="c-cmd">web</span>     documentos y web del TFG
   <span class="c-cmd">lectura</span> · <span class="c-cmd">plano</span>     cambiar de vista
   <span class="c-cmd">tema</span>               papel ↔ cianotipia
   <span class="c-cmd">idioma</span> es|en        cambiar de idioma
@@ -166,6 +169,7 @@ window.PORTFOLIO_UI = {
       opening: "Abriendo",
       openingText: "Abriendo la versión en texto…",
       memoria: "TFG · A Critical Mind en el Archivo Digital UPM (oa.upm.es)",
+      web: "A Critical Mind en vivo · a-critical-mind.onrender.com",
       theme: "Tema",
       themeDark: "cianotipia", themeLight: "papel",
       langSet: "Idioma: español",
@@ -275,6 +279,9 @@ Siguiente paso → ${mail}`,
     secShots: "Screenshots",
     memoria: "View the thesis on the UPM Digital Archive (in Spanish)",
     memoriaRead: "View the thesis on the UPM Digital Archive (in Spanish)",
+    liveSite: "Visit the live site",
+    liveSiteRead: "Visit the live site (a-critical-mind.onrender.com, in Spanish)",
+    liveNote: "The site is in Spanish and runs on a free plan: if nobody has visited it for a while, the server may take about a minute to wake up.",
     secDegree: "Degree",
     degreeText: "Bachelor's degree in Computer Engineering, Universidad Politécnica de Madrid (2022–2026).",
     thesis: "Bachelor's thesis",
@@ -340,7 +347,7 @@ Siguiente paso → ${mail}`,
     applyLines: [
       "module.profile.about_me: Creating…",
       "module.education.computer_engineering: Creation complete [2026]",
-      "module.projects.a_critical_mind: Creation complete [MVP]",
+      "module.projects.a_critical_mind: Creation complete [live]",
       "module.experience.data_scientist: Creation complete [06/2026]",
       "module.projects.demand_forecast: Creation complete [4 pipelines]",
       "module.experience.jr_cloud_architect: Still creating… [ongoing]",
@@ -356,7 +363,7 @@ Siguiente paso → ${mail}`,
   <span class="c-cmd">open</span> &lt;resource&gt;    open its details (e.g. open demand-forecast)
   <span class="c-cmd">stack</span>              technologies
   <span class="c-cmd">contact</span>            contact details (alias: terraform output)
-  <span class="c-cmd">cv</span> · <span class="c-cmd">thesis</span>        documents
+  <span class="c-cmd">cv</span> · <span class="c-cmd">thesis</span> · <span class="c-cmd">web</span>  documents and live thesis site
   <span class="c-cmd">text</span> · <span class="c-cmd">blueprint</span>   switch view
   <span class="c-cmd">theme</span>              paper ↔ cyanotype
   <span class="c-cmd">lang</span> es|en          switch language
@@ -368,6 +375,7 @@ Siguiente paso → ${mail}`,
       opening: "Opening",
       openingText: "Opening the text version…",
       memoria: "Bachelor's thesis · A Critical Mind on the UPM Digital Archive (oa.upm.es, in Spanish)",
+      web: "A Critical Mind, live · a-critical-mind.onrender.com (in Spanish)",
       theme: "Theme",
       themeDark: "cyanotype", themeLight: "paper",
       langSet: "Language: English",

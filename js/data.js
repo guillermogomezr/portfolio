@@ -37,8 +37,8 @@ window.PORTFOLIO = {
       { name: "Inglés", level: "B1 · preparando el B2" },
     ],
     currentCompany: "Decide Soluciones SL",
-    revision: "v1.0",
-    date: "09/2026",
+    revision: "v1.1",
+    date: "12/2026",
   },
 
   about:
@@ -131,29 +131,33 @@ window.PORTFOLIO = {
       address: "module.proyectos.a_critical_mind",
       title: "A Critical Mind",
       sub: "Trabajo de Fin de Grado",
-      meta: "Java · Spring Boot · MySQL",
-      status: "done", statusText: "MVP validado",
+      meta: "Spring Boot · Docker · Render",
+      status: "live", statusText: "En producción",
       long: "A Critical Mind (Trabajo de Fin de Grado): Aplicación Web para la Consulta y Análisis de Críticas Cinematográficas Profesionales",
       problem:
         "En las plataformas de cine más populares, las críticas profesionales conviven sin ninguna jerarquía con miles de opiniones no expertas y quedan eclipsadas.",
       solution:
         "Aplicación web en la que solo críticos verificados pueden valorar películas y publicar reseñas, mientras que los espectadores consultan las fichas, disfrutan de contenido multimedia (tráileres, entrevistas o making-of) y votan las críticas con «me gusta» o «no me gusta» para establecer un ranking por relevancia.",
-      role: "Proyecto individual, desde la idea hasta las pruebas con usuarios.",
+      role: "Proyecto individual, desde la idea y las pruebas con usuarios del TFG hasta su publicación en internet. Tras entregarlo lo he seguido mejorando y la nueva versión ya está en producción.",
       did: [
         "<b>Validación de la necesidad:</b> diseño, difusión (en español e inglés) y análisis de encuestas dirigidas a críticos y a espectadores.",
         "<b>Estudio legal y normativo:</b> derechos sobre el material audiovisual y protección de datos personales.",
         "<b>Análisis y diseño:</b> requisitos, arquitectura cliente-servidor de tres capas y modelado de la base de datos (diagramas entidad-relación y EER).",
-        "<b>Backend en Java con Spring Boot:</b> entidades, repositorios, servicios y una API REST con respuestas en JSON; carga del catálogo de películas mediante web scraping e integración de la API de YouTube IFrame para incrustar los vídeos sin almacenarlos.",
-        "<b>Frontend</b> con HTML5, CSS3, JavaScript y Bootstrap, conectado a la API mediante Fetch.",
-        "<b>Pruebas:</b> unitarias de la API con Postman, de integración entre frontend y backend, y pruebas completas de usabilidad con usuarios reales para cada perfil.",
+        "<b>Desarrollo full stack:</b> backend en Java con Spring Boot (entidades, repositorios, servicios y una API REST con respuestas en JSON) y frontend en HTML5, CSS3 y JavaScript, con módulos ES, accesible y adaptado a móvil.",
+        "<b>Publicación en internet:</b> backend en un contenedor Docker (imagen multi-stage, usuario sin privilegios y JVM ajustada a 512 MB) en Render, frontend como sitio estático y base de datos gestionada en TiDB Cloud (compatible con MySQL), con el despliegue descrito como código y los secretos fuera del repositorio.",
+        "<b>Seguridad:</b> autenticación con JWT, contraseñas cifradas con BCrypt, límites de intentos de inicio de sesión y de registros, política de seguridad de contenidos (CSP) estricta y revisión con una prueba de penetración antes de publicar.",
+        "<b>Panel de administración</b> con dos niveles de permisos (administrador y superadministrador): aprobación de las solicitudes de críticos revisando su CV, gestión del catálogo y de las cuentas, y registro de auditoría de todas las acciones.",
+        "<b>Nuevas funcionalidades:</b> catálogo de más de 8000 películas importado de la API de TMDB (sustituye al web scraping inicial), búsqueda con sugerencias y filtros combinables, perfil de usuario, modo invitado y cumplimiento del RGPD (consentimiento, edición y borrado de la cuenta).",
+        "<b>Pruebas:</b> de la API con Postman, de integración entre frontend y backend y de usabilidad con usuarios reales para cada perfil; después, tests unitarios con JUnit y pruebas end-to-end automatizadas con Playwright.",
       ],
-      stackText: ["Java", "Spring Boot", "MySQL", "API REST", "HTML5", "CSS3", "JavaScript", "Bootstrap", "Postman", "API de YouTube IFrame"],
+      stackText: ["Java 21", "Spring Boot", "Spring Security (JWT)", "MySQL", "TiDB Cloud", "Docker", "Render", "API REST", "API de TMDB", "HTML5", "CSS3", "JavaScript", "Postman", "JUnit", "Playwright"],
       result:
-        "Producto mínimo viable (MVP) funcional con dos perfiles de usuario y permisos bien diferenciados, validado con usuarios reales mediante pruebas end-to-end.",
+        "Web publicada y abierta a cualquiera, con perfiles de crítico, espectador, invitado y administrador, cada uno con sus permisos. El MVP del TFG se validó con usuarios reales mediante pruebas end-to-end y la versión actual lo amplía con todo lo anterior.",
       gallery: [
-        { src: "assets/img/acm-login.jpg", alt: "Pantalla de inicio de sesión de A Critical Mind" },
-        { src: "assets/img/acm-ficha.jpg", alt: "Ficha técnica de una película con la puntuación y las críticas votadas" },
+        { src: "assets/img/acm-portada.jpg", alt: "Portada de A Critical Mind, desde la que se elige entrar como espectador, crítico o invitado" },
+        { src: "assets/img/acm-filtros.jpg", alt: "Búsqueda con filtros: películas dirigidas por Pedro Almodóvar, de la más reciente a la más antigua" },
       ],
+      live: "https://a-critical-mind.onrender.com/",
       download: "tfg",
     },
     {
@@ -276,6 +280,7 @@ window.PORTFOLIO = {
       { id: "oci", name: "OCI", full: "Oracle Cloud Infrastructure", used: ["datos", "demand"], desc: "Despliegue completo y prácticamente autónomo de una solución de previsión de la demanda con OCI Data Science (Jobs, Pipelines y Schedules), Object Storage, Autonomous Database e IAM." },
       { id: "gcp", name: "GCP", full: "Google Cloud Platform", used: ["cloud", "mcp"], desc: "Despliegue de la infraestructura del servidor MCP (Cloud Run, Cloud Storage e IAM) mediante Terraform." },
       { id: "azure", name: "Azure", full: "Microsoft Azure", used: ["datos"], desc: "Primeros pasos en el desarrollo de una solución basada en un agente de IA." },
+      { id: "paas", name: "Render · TiDB", full: "Render y TiDB Cloud", used: ["acm"], desc: "Publicación de {{acm}}: backend en un contenedor Docker y frontend estático en Render, base de datos gestionada en TiDB Cloud y despliegue descrito como código, con la configuración y los secretos en variables de entorno." },
     ]},
     { group: "Infraestructura como código", items: [
       { id: "terraform", name: "Terraform", used: ["cloud", "mcp"], desc: "Definición y despliegue como código de la infraestructura cloud del servidor MCP en GCP (Cloud Run, buckets de Cloud Storage y permisos IAM)." },
@@ -283,9 +288,10 @@ window.PORTFOLIO = {
     { group: "Seguridad e identidades", items: [
       { id: "iam", name: "IAM · mínimo privilegio", used: ["demand", "mcp"], desc: "Diseño de políticas IAM en OCI que conceden únicamente los permisos imprescindibles para cada función." },
       { id: "sso", name: "SSO", full: "SSO y control de accesos", used: ["mcp"], desc: "Integración de inicio de sesión único y programación de la gestión de permisos por usuario en el servidor MCP (en desarrollo)." },
+      { id: "appsec", name: "Seguridad web", full: "Seguridad de aplicaciones web", used: ["acm"], desc: "Autenticación con JWT, contraseñas con BCrypt, límites de intentos, CSP estricta y permisos por rol en {{acm}}, revisado con una prueba de penetración antes de publicarlo." },
     ]},
     { group: "Contenedores y sistemas", items: [
-      { id: "docker", name: "Docker", used: [], desc: "" },
+      { id: "docker", name: "Docker", used: ["acm"], desc: "Contenedor del backend de {{acm}} para su despliegue en Render: imagen multi-stage, ejecución con un usuario sin privilegios y JVM ajustada a 512 MB de memoria." },
       { id: "linux", name: "Linux · Bash", full: "Linux (Ubuntu) y Bash", used: [], desc: "Despliegue y administración de máquinas virtuales Ubuntu en entorno local para trabajar con sistemas Linux y la terminal Bash." },
     ]},
     { group: "Lenguajes", items: [
@@ -294,11 +300,11 @@ window.PORTFOLIO = {
       { id: "sql", name: "SQL", used: ["upm", "demand", "acm"], desc: "Usado a lo largo de toda la carrera para comunicarse con las bases de datos." },
     ]},
     { group: "Bases de datos", items: [
-      { id: "mysql", name: "MySQL", used: ["upm", "acm"], desc: "Sistema gestor de bases de datos relacional utilizado a lo largo de la carrera y en mi Trabajo de Fin de Grado ({{acm}})." },
+      { id: "mysql", name: "MySQL", used: ["upm", "acm"], desc: "Sistema gestor de bases de datos relacional utilizado a lo largo de la carrera y en mi Trabajo de Fin de Grado ({{acm}}), que en producción usa TiDB Cloud, compatible con MySQL." },
       { id: "adb", name: "Autonomous DB", full: "Oracle Autonomous Database", used: ["demand"], desc: "Almacenamiento del histórico de ventas y de los resultados del proyecto {{demand}}, con lectura y escritura desde los Jobs y Pipelines de OCI." },
     ]},
     { group: "Backend y frontend", items: [
-      { id: "spring", name: "Spring Boot", used: ["acm"], desc: "Diseño y desarrollo de aplicaciones web, como mi Trabajo de Fin de Grado ({{acm}})." },
+      { id: "spring", name: "Spring Boot", used: ["acm"], desc: "Diseño y desarrollo de aplicaciones web con Spring Data JPA y Spring Security, como mi Trabajo de Fin de Grado ({{acm}}), hoy publicado en internet." },
       { id: "rest", name: "APIs REST", used: ["acm"], desc: "Diseño y desarrollo de APIs REST para comunicar la base de datos con el frontend en aplicaciones web, como en mi Trabajo de Fin de Grado ({{acm}})." },
       { id: "web", name: "HTML · CSS · JS", full: "HTML5, CSS3, JavaScript y Bootstrap", used: ["acm"], desc: "Desarrollo de interfaces web conectadas a una API REST, como en mi Trabajo de Fin de Grado ({{acm}})." },
     ]},
@@ -314,12 +320,12 @@ window.PORTFOLIO = {
     'Mis principales fortalezas, basadas en el resultado del <a href="https://www.viacharacter.org/character-strengths" target="_blank" rel="noopener">VIA Character Strengths Survey</a>, un cuestionario validado científicamente y desarrollado por el VIA Institute on Character, y respaldadas por experiencias reales:',
 
   policies: [
-    { action: "perseverancia:*", name: "Perseverancia y orientación a resultados", text: "Termino lo que empiezo a pesar de los obstáculos.", proof: "Desplegué un proyecto completo en OCI prácticamente sin ayuda ({{demand}}) y llevo más de 7 años en el mismo club." },
+    { action: "perseverancia:*", name: "Perseverancia y orientación a resultados", text: "Termino lo que empiezo a pesar de los obstáculos.", proof: "Desplegué un proyecto completo en OCI prácticamente sin ayuda ({{demand}}), seguí mejorando mi TFG tras entregarlo hasta publicarlo en internet ({{acm}}) y llevo más de 7 años en el mismo club." },
     { action: "aprendizaje:*", name: "Aprendizaje continuo y curiosidad técnica", text: "Me actualizo de forma constante, tanto por vía formal como autodidacta.", proof: "Formación complementaria (Coursera, Cisco, Santander, cursos internos) y el paso de la ciencia de datos a la arquitectura cloud." },
     { action: "creatividad:ResolverProblemas", name: "Creatividad aplicada a la resolución de problemas", text: "Busco soluciones y enfoques nuevos.", proof: "El {{mcp}} para consultas contra un LLM, y este mismo portfolio." },
     { action: "equipo:Liderar", name: "Liderazgo y trabajo en equipo", text: "Motivo a un grupo hacia un objetivo común cuidando las relaciones.", proof: "Entrenador de bádminton de grupos de niños y de alumnos de secundaria." },
     { action: "comunicacion:Explicar", name: "Comunicación", text: "Explico conceptos complejos de forma sencilla.", proof: "Profesor particular de matemáticas y entrenador." },
-    { action: "seguridad:MinimoPrivilegio", name: "Prudencia y rigor en seguridad", text: "Tomo decisiones con cautela y evalúo los riesgos antes de actuar.", proof: "En {{demand}}, en lugar de conceder políticas amplias, definimos las mínimas que nos permitían cumplir nuestra función. En el {{mcp}}, diseño del control de accesos vía SSO para que cada persona acceda solo a lo que necesita." },
+    { action: "seguridad:MinimoPrivilegio", name: "Prudencia y rigor en seguridad", text: "Tomo decisiones con cautela y evalúo los riesgos antes de actuar.", proof: "En {{demand}}, en lugar de conceder políticas amplias, definimos las mínimas que nos permitían cumplir nuestra función. En el {{mcp}}, diseño del control de accesos vía SSO para que cada persona acceda solo a lo que necesita. Y antes de publicar {{acm}}, lo sometí a una prueba de penetración." },
     { action: "equipo:BuenAmbiente", name: "Cercanía y sentido del humor", text: "Contribuyo a un buen ambiente de trabajo en el equipo.", proof: "Es mi fortaleza nº 1 en el test VIA. Si abres la consola y pruebas <code>terraform destroy</code>, lo compruebas." },
   ],
 };

@@ -457,7 +457,7 @@
           ${sec(L.secStack, staticTags(n.stackText))}
           ${sec(L.secResult, resultBox(n.result))}
           ${n.gallery ? sec(L.secShots, `<div class="gallery">${n.gallery.map((g) => `<figure><img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy" width="1116" height="633"><figcaption>${esc(g.alt)}</figcaption></figure>`).join("")}</div>`) : ""}
-          ${n.download === "tfg" && C.tfgUrl ? `<div class="insp__actions"><a class="btn btn--ink" href="${esc(C.tfgUrl)}" target="_blank" rel="noopener">${L.memoria}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>` : ""}
+          ${n.live || (n.download === "tfg" && C.tfgUrl) ? `<div class="insp__actions">${n.live ? `<a class="btn btn--ink" href="${esc(n.live)}" target="_blank" rel="noopener">${L.liveSite}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>` : ""}${n.download === "tfg" && C.tfgUrl ? `<a class="btn${n.live ? "" : " btn--ink"}" href="${esc(C.tfgUrl)}" target="_blank" rel="noopener">${L.memoria}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>` : ""}</div>${n.live ? `<p class="insp__private" style="margin-top:10px">${L.liveNote}</p>` : ""}` : ""}
           ${n.privateNote ? `<p class="insp__private" style="margin-top:18px">${esc(n.privateNote)}</p>` : ""}`;
       case "education": {
         const minor = P.stack.find((g) => g.minor);
@@ -554,6 +554,7 @@
         ${n.did && n.did.length ? `<h4>${L.secDid}</h4><ul>${n.did.map((b) => `<li>${b}</li>`).join("")}</ul>` : ""}
         <p class="stackline"><b>${L.secStack}:</b> ${esc(n.stackText.join(", "))}.</p>
         <h4>${L.secResult}</h4><p>${esc(n.result)}</p>
+        ${n.live ? `<p><a class="inline-link inline-link--ext" href="${esc(n.live)}" target="_blank" rel="noopener">${L.liveSiteRead}</a></p>` : ""}
         ${n.download === "tfg" && C.tfgUrl ? `<p><a class="inline-link inline-link--ext" href="${esc(C.tfgUrl)}" target="_blank" rel="noopener">${L.memoriaRead}</a></p>` : ""}
       </div>`;
     const certs = P.certifications.length ? `<h4>${L.certs}</h4><ul>${P.certifications.map((c) => `<li>${esc(c.name)} · ${esc(c.org)} · ${esc(c.year)}</li>`).join("")}</ul>` : "";
@@ -707,6 +708,7 @@
     },
     cv() { if (cvAvailable) { print(`<a href="${esc(C.cvPdf)}" target="_blank" rel="noopener" download>${L.cvPdf}</a>`); } else { print(L.con.openingText); closeConsole(); setMode("lectura"); } },
     memoria() { print(`<a href="${esc(C.tfgUrl)}" target="_blank" rel="noopener">${L.con.memoria}</a>`); },
+    web() { print(`<a href="${esc(byId.acm.live)}" target="_blank" rel="noopener">${L.con.web}</a>`); },
     lectura() { closeConsole(); setMode("lectura"); },
     plano() { closeConsole(); setMode("plano"); },
     tema() { toggleTheme(); print(`${L.con.theme}: <span class="c-acc">${effectiveTheme() === "dark" ? L.con.themeDark : L.con.themeLight}</span>`); },
@@ -737,7 +739,7 @@
     cat: "open", cd: "open", "?": "help", ayuda: "help",
     contact: "contacto", hire: "sudo", contratar: "sudo",
     theme: "tema", read: "lectura", text: "lectura", texto: "lectura", blueprint: "plano", plan: "plano",
-    thesis: "memoria", tfg: "memoria", lang: "idioma", language: "idioma", en: "idioma", es: "idioma",
+    thesis: "memoria", tfg: "memoria", demo: "web", live: "web", lang: "idioma", language: "idioma", en: "idioma", es: "idioma",
   };
 
   function runCmd(raw) {

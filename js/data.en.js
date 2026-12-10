@@ -84,27 +84,30 @@ window.PORTFOLIO_EN = {
     {
       id: "acm",
       sub: "Bachelor's thesis",
-      statusText: "MVP validated",
+      statusText: "Live",
       long: "A Critical Mind (Bachelor's thesis): a web application for browsing and analysing professional film reviews",
       problem:
         "On the most popular film platforms, professional reviews sit alongside thousands of non-expert opinions with no hierarchy at all, and end up overshadowed.",
       solution:
         "A web application where only verified critics can rate films and publish reviews, while viewers browse film pages, enjoy multimedia content (trailers, interviews and making-of videos) and vote reviews up or down to build a relevance ranking.",
-      role: "Solo project, from the initial idea to user testing.",
+      role: "Solo project, from the initial idea and the thesis user testing all the way to publishing it online. I have kept improving it since I submitted it, and the new version is now live.",
       did: [
         "<b>Validating the need:</b> designed, distributed (in Spanish and English) and analysed surveys aimed at critics and viewers.",
         "<b>Legal and regulatory study:</b> rights over audiovisual material and personal data protection.",
         "<b>Analysis and design:</b> requirements, a three-tier client-server architecture and database modelling (ER and EER diagrams).",
-        "<b>Java backend with Spring Boot:</b> entities, repositories, services and a REST API returning JSON; film catalogue loaded through web scraping, and YouTube IFrame API integration to embed videos without storing them.",
-        "<b>Frontend</b> in HTML5, CSS3, JavaScript and Bootstrap, connected to the API with Fetch.",
-        "<b>Testing:</b> API unit tests with Postman, frontend–backend integration tests, and full usability tests with real users for each profile.",
+        "<b>Full-stack development:</b> a Java backend with Spring Boot (entities, repositories, services and a REST API returning JSON) and an accessible, mobile-friendly frontend in HTML5, CSS3 and JavaScript with ES modules.",
+        "<b>Going live:</b> the backend runs in a Docker container (multi-stage image, non-root user and a JVM tuned for 512 MB) on Render, the frontend as a static site, and the database is managed on TiDB Cloud (MySQL-compatible), with the deployment defined as code and secrets kept out of the repository.",
+        "<b>Security:</b> JWT authentication, BCrypt-hashed passwords, rate limits on sign-ins and sign-ups, a strict Content Security Policy (CSP), and a penetration test before going live.",
+        "<b>Admin panel</b> with two permission levels (admin and super admin): reviewing critics' applications and their CVs, managing the catalogue and user accounts, and an audit log of every action.",
+        "<b>New features:</b> a catalogue of more than 8,000 films imported from the TMDB API (replacing the original web scraping), search with suggestions and combinable filters, user profiles, guest mode and GDPR compliance (consent, editing and deleting your own account).",
+        "<b>Testing:</b> API tests with Postman, frontend–backend integration tests and usability tests with real users for each profile; later, JUnit unit tests and automated end-to-end tests with Playwright.",
       ],
-      stackText: ["Java", "Spring Boot", "MySQL", "REST API", "HTML5", "CSS3", "JavaScript", "Bootstrap", "Postman", "YouTube IFrame API"],
+      stackText: ["Java 21", "Spring Boot", "Spring Security (JWT)", "MySQL", "TiDB Cloud", "Docker", "Render", "REST API", "TMDB API", "HTML5", "CSS3", "JavaScript", "Postman", "JUnit", "Playwright"],
       result:
-        "A working minimum viable product (MVP) with two user profiles and clearly separated permissions, validated with real users through end-to-end testing.",
+        "A live website anyone can use, with critic, viewer, guest and admin profiles, each with its own permissions. The thesis MVP was validated with real users through end-to-end testing, and the current version builds on it with everything above.",
       gallery: [
-        { alt: "A Critical Mind sign-in screen" },
-        { alt: "Film page with its rating and the voted reviews" },
+        { alt: "A Critical Mind home page, where you choose to enter as a viewer, a critic or a guest" },
+        { alt: "Filtered search: films directed by Pedro Almodóvar, newest first" },
       ],
     },
     {
@@ -177,6 +180,7 @@ window.PORTFOLIO_EN = {
       { id: "oci", desc: "Complete, almost single-handed deployment of a demand forecasting solution with OCI Data Science (Jobs, Pipelines and Schedules), Object Storage, Autonomous Database and IAM." },
       { id: "gcp", desc: "Deployment of the MCP server infrastructure (Cloud Run, Cloud Storage and IAM) with Terraform." },
       { id: "azure", desc: "First steps building a solution based on an AI agent." },
+      { id: "paas", full: "Render and TiDB Cloud", desc: "Publishing {{acm}}: the backend in a Docker container and the static frontend on Render, a managed database on TiDB Cloud, and the deployment defined as code, with configuration and secrets in environment variables." },
     ]},
     { group: "Infrastructure as code", items: [
       { id: "terraform", desc: "Defining and deploying the MCP server's cloud infrastructure on GCP as code (Cloud Run, Cloud Storage buckets and IAM permissions)." },
@@ -184,8 +188,10 @@ window.PORTFOLIO_EN = {
     { group: "Security and identity", items: [
       { id: "iam", name: "IAM · least privilege", desc: "Designing IAM policies on OCI that grant only the permissions each role strictly needs." },
       { id: "sso", full: "SSO and access control", desc: "Integrating single sign-on and programming per-user permission management in the MCP server (in development)." },
+      { id: "appsec", name: "Web security", full: "Web application security", desc: "JWT authentication, BCrypt passwords, rate limiting, a strict CSP and role-based permissions in {{acm}}, checked with a penetration test before going live." },
     ]},
     { group: "Containers and systems", items: [
+      { id: "docker", desc: "Containerising the {{acm}} backend for deployment on Render: a multi-stage image, running as a non-root user, with the JVM tuned for 512 MB of memory." },
       { id: "linux", full: "Linux (Ubuntu) and Bash", desc: "Deploying and managing Ubuntu virtual machines locally to work with Linux systems and the Bash shell." },
     ]},
     { group: "Languages", items: [
@@ -194,11 +200,11 @@ window.PORTFOLIO_EN = {
       { id: "sql", desc: "Used throughout the degree to work with databases." },
     ]},
     { group: "Databases", items: [
-      { id: "mysql", desc: "Relational database management system used throughout the degree and in my Bachelor's thesis ({{acm}})." },
+      { id: "mysql", desc: "Relational database management system used throughout the degree and in my Bachelor's thesis ({{acm}}), which runs on MySQL-compatible TiDB Cloud in production." },
       { id: "adb", desc: "Stores the sales history and the results of the {{demand}} project, read and written from OCI Jobs and Pipelines." },
     ]},
     { group: "Backend and frontend", items: [
-      { id: "spring", desc: "Designing and building web applications, such as my Bachelor's thesis ({{acm}})." },
+      { id: "spring", desc: "Designing and building web applications with Spring Data JPA and Spring Security, such as my Bachelor's thesis ({{acm}}), now live online." },
       { id: "rest", name: "REST APIs", desc: "Designing and building REST APIs that connect the database to the frontend in web applications, such as my Bachelor's thesis ({{acm}})." },
       { id: "web", full: "HTML5, CSS3, JavaScript and Bootstrap", desc: "Building web interfaces connected to a REST API, such as my Bachelor's thesis ({{acm}})." },
     ]},
@@ -214,12 +220,12 @@ window.PORTFOLIO_EN = {
     'My main strengths, based on the results of the <a href="https://www.viacharacter.org/character-strengths" target="_blank" rel="noopener">VIA Character Strengths Survey</a>, a scientifically validated questionnaire developed by the VIA Institute on Character, and backed by real experience:',
 
   policies: [
-    { action: "perseverance:*", name: "Perseverance and results orientation", text: "I finish what I start, despite the obstacles.", proof: "I deployed a complete project on OCI almost single-handedly ({{demand}}) and have been at the same club for more than 7 years." },
+    { action: "perseverance:*", name: "Perseverance and results orientation", text: "I finish what I start, despite the obstacles.", proof: "I deployed a complete project on OCI almost single-handedly ({{demand}}), kept improving my thesis after submitting it until it went live ({{acm}}), and have been at the same club for more than 7 years." },
     { action: "learning:*", name: "Continuous learning and technical curiosity", text: "I keep myself up to date, through both formal training and self-study.", proof: "Complementary training (Coursera, Cisco, Santander, in-house courses) and the move from data science to cloud architecture." },
     { action: "creativity:SolveProblems", name: "Creativity applied to problem solving", text: "I look for new solutions and approaches.", proof: "The {{mcp}} for queries against an LLM, and this very portfolio." },
     { action: "team:Lead", name: "Leadership and teamwork", text: "I motivate a group towards a common goal while looking after relationships.", proof: "Badminton coach for groups of children and secondary school students." },
     { action: "communication:Explain", name: "Communication", text: "I explain complex concepts in a simple way.", proof: "Private maths tutor and coach." },
-    { action: "security:LeastPrivilege", name: "Prudence and rigour in security", text: "I make decisions carefully and assess the risks before acting.", proof: "In {{demand}}, instead of granting broad policies, we defined the minimum ones we needed to do our job. In the {{mcp}}, I am designing SSO-based access control so that each person can access only what they need." },
+    { action: "security:LeastPrivilege", name: "Prudence and rigour in security", text: "I make decisions carefully and assess the risks before acting.", proof: "In {{demand}}, instead of granting broad policies, we defined the minimum ones we needed to do our job. In the {{mcp}}, I am designing SSO-based access control so that each person can access only what they need. And before publishing {{acm}}, I put it through a penetration test." },
     { action: "team:GoodVibes", name: "Approachability and sense of humour", text: "I help create a good atmosphere in the team.", proof: "It is my number one strength in the VIA survey. Open the console and try <code>terraform destroy</code> to see for yourself." },
   ],
 };
