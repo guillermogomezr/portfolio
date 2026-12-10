@@ -36,13 +36,13 @@ window.PORTFOLIO = {
       { name: "Español", level: "Nativo" },
       { name: "Inglés", level: "B1 · preparando el B2" },
     ],
-    currentCompany: "Decide Soluciones SL",
+    seeking: "abierto a nuevos retos en cloud y DevOps",
     revision: "v1.1",
     date: "12/2026",
   },
 
   about:
-    "Soy ingeniero informático por la Universidad Politécnica de Madrid y actualmente trabajo como arquitecto cloud junior en Decide Soluciones SL. Durante mis prácticas desplegué de forma prácticamente autónoma una solución completa de previsión de la demanda en Oracle Cloud Infrastructure, desde la automatización de los procesos hasta la gestión de accesos bajo el principio de mínimo privilegio. Soy constante, curioso y disfruto explicando lo complejo de forma sencilla, algo que he cultivado durante más de siete años como entrenador de bádminton. Busco seguir creciendo como arquitecto cloud o ingeniero DevOps, enfrentándome a nuevos retos en la nube y profundizando en la infraestructura como código con Terraform y en las tecnologías del ecosistema cloud.",
+    "Soy ingeniero informático por la Universidad Politécnica de Madrid y he trabajado como arquitecto cloud junior en Decide Soluciones SL, donde diseñé y puse en producción desde cero un asistente de IA sobre la documentación técnica de la empresa en Google Cloud. Antes, en mis prácticas como científico de datos, desplegué de forma prácticamente autónoma una solución completa de previsión de la demanda en Oracle Cloud Infrastructure, desde la automatización de los procesos hasta la gestión de accesos bajo el principio de mínimo privilegio. Soy constante, curioso y disfruto explicando lo complejo de forma sencilla, algo que he cultivado durante más de siete años como entrenador de bádminton. Busco seguir creciendo como arquitecto cloud o ingeniero DevOps, enfrentándome a nuevos retos en la nube y profundizando en la infraestructura como código con Terraform y en las tecnologías del ecosistema cloud.",
 
   /* -------------------------------------------------------------------
      NODOS DEL PLANO
@@ -115,14 +115,13 @@ window.PORTFOLIO = {
       sub: "Decide Soluciones SL",
       meta: "09/2026 — 12/2026",
       type: "Prácticas extracurriculares",
-      status: "running", statusText: "En curso",
-      note: "ahora mismo, aquí",
-      noteSide: "right",
+      status: "done", statusText: "Completado",
       bullets: [
-        "En curso: se completará al finalizar el periodo de prácticas.",
-        "Proyecto en marcha: {{mcp}}",
+        "Diseño y desarrollo desde cero de un asistente de IA sobre la documentación técnica de la empresa, desplegado en Google Cloud con Terraform, con inicio de sesión único y permisos por usuario (ver proyecto {{mcp}}).",
+        "Presentación semanal de avances ante el equipo, donde cada semana se mostraban las novedades de todos los proyectos: una experiencia muy enriquecedora que me ha dado soltura para presentar ante distintos públicos.",
+        "Aprendizaje de la forma correcta de llevar un proyecto de principio a fin: decisiones de arquitectura documentadas, versionado, infraestructura como código y documentación para quien lo mantenga después.",
       ],
-      stackText: ["GCP", "Terraform", "Python"],
+      stackText: ["GCP", "Terraform", "Python", "Docker", "Vertex AI", "Microsoft Entra ID"],
     },
     {
       id: "acm",
@@ -192,19 +191,36 @@ window.PORTFOLIO = {
       tier: 2, col: 3, icon: "plug", kind: "project",
       address: "module.proyectos.servidor_mcp",
       title: "Servidor MCP",
-      sub: "Consultas contra un LLM",
-      meta: "GCP · Terraform",
-      status: "deploying", statusText: "En desarrollo",
-      note: "en obras",
+      sub: "Asistente de IA sobre la documentación",
+      meta: "GCP · Terraform · Entra ID",
+      status: "live", statusText: "En uso",
+      note: "de cero a producción",
       noteSide: "right",
-      long: "Servidor MCP para Consultas contra un LLM",
-      problem: "",
+      long: "Servidor MCP: Asistente de IA sobre la Documentación Técnica de la Empresa",
+      problem:
+        "La documentación técnica de la empresa estaba centralizada en una wiki interna. Para encontrar algo había que buscarlo a mano entre miles de páginas, y la necesidad era poder preguntarle directamente, en lenguaje natural y sin escribir código, desde el asistente de IA que ya usa el equipo. Además, parte de esa documentación es confidencial y no todo el mundo puede verla.",
+      solution:
+        "Servidor MCP desplegado en Google Cloud Platform que conecta el asistente de IA con esa documentación: busca por palabras clave y por significado, responde como un experto citando sus fuentes y solo utiliza lo que la persona que pregunta tiene permiso para ver. Incluye una wiki web para leer, buscar, editar y crear documentación sin IA, y se actualiza sola cada noche.",
       role:
-        "En desarrollo: autenticación mediante SSO y un sistema de gestión de permisos que determina a qué recursos tiene acceso cada usuario, cuya programación asumo yo.",
-      did: [],
-      stackText: ["GCP (Cloud Run, Cloud Storage, IAM)", "Terraform"],
-      result: "La ficha completa llegará al terminar el proyecto.",
+        "Proyecto propio que diseñé y desarrollé desde cero, desde el análisis inicial a la puesta en producción. Mi supervisor me orientó en la elección de las tecnologías y me inculcó las buenas prácticas y una forma ordenada de proceder; el diseño, el desarrollo, el despliegue y la puesta en marcha los hice yo. Además de sacarlo adelante, he aprendido muchísimo sobre cómo llevar correctamente un proyecto de principio a fin.",
+      did: [
+        "<b>Diseño de la arquitectura</b> en Google Cloud a partir de la necesidad, con cada decisión técnica registrada y justificada en un ADR (Architecture Decision Record).",
+        "<b>Ingesta de la documentación:</b> pipeline que incorpora la documentación de la wiki, la limpia, valida su calidad y la trocea con un troceador propio adaptado a su estructura.",
+        "<b>Búsqueda híbrida:</b> por palabras clave (BM25) y por significado (embeddings con Vertex AI), combinadas mediante fusión RRF. La elegí evaluando una batería de 50 preguntas con respuesta conocida, y acertó las 50.",
+        "<b>Infraestructura como código con Terraform</b> en GCP (región de Madrid): Cloud Run Services para el servidor y el portal, Cloud Run Jobs para la ingesta y la indexación, y actualización automática cada noche con Cloud Scheduler y Workflows.",
+        "<b>Seguridad:</b> inicio de sesión único con Microsoft Entra ID (OAuth 2.0 con PKCE), permisos de lectura y escritura por usuario aplicados dentro de la propia búsqueda (lo que alguien no puede ver ni siquiera se busca), una cuenta de servicio por componente con mínimo privilegio y ningún secreto almacenado.",
+        "<b>Portal de permisos</b> desde el que el equipo responsable asigna a cada persona qué documentación puede consultar o editar, con auditoría de cada consulta, acceso y cambio en Cloud Logging y alertas por correo.",
+        "<b>Wiki web y escritura colaborativa:</b> la documentación se puede leer, buscar, editar y crear desde el navegador o desde la propia IA, con borradores que revisa su autor, editor visual y bloqueo para que dos personas no editen la misma página a la vez.",
+        "<b>Skill para Claude</b> que le enseña a operar con la herramienta: cuándo consultar la documentación sin que haya que pedírselo, cómo citar las fuentes y cómo guardar o publicar documentación nueva.",
+        "<b>Reuniones con el equipo</b> para recoger los requisitos, revisar los avances y acordar los siguientes pasos, y <b>coordinación con los equipos de soporte y seguridad</b> para dar de alta la aplicación en Entra ID y gestionar los accesos a la documentación.",
+        "<b>Control de la facturación</b> del proyecto en la nube para no salirnos del presupuesto.",
+        "<b>Documentación</b> del proyecto en tres documentos (arquitectura, manual de uso y guía de evolución) en formato HTML.",
+      ],
+      stackText: ["Python", "MCP (FastMCP)", "SQLite FTS5", "Vertex AI", "Cloud Run (Services y Jobs)", "Cloud Storage", "Cloud Scheduler", "Workflows", "Cloud Logging y Monitoring", "Artifact Registry", "Cloud Build", "IAM", "Terraform", "Docker", "Microsoft Entra ID (OAuth 2.0)"],
+      result:
+        "Herramienta en uso dentro de la empresa: el asistente de IA responde sobre más de 25.000 páginas de documentación citando sus fuentes, y cada persona ve solo lo que le corresponde. La presenté a todo el equipo con muy buena acogida y, aunque ha sido un trabajo largo, me ha dado tiempo a terminar todo lo que quería con un alto grado de usabilidad y un coste en la nube muy contenido.",
       diagram: "mcp",
+      privateNote: "El código no es público (proyecto interno). El diagrama está simplificado.",
     },
     {
       id: "upm",
@@ -225,7 +241,7 @@ window.PORTFOLIO = {
       address: "module.formacion.bucket_formacion_continua",
       title: "Formación continua",
       sub: "Cisco · Coursera · Decide · Santander",
-      meta: "8 objetos · 1 subiendo",
+      meta: "8 objetos",
       status: "running", statusText: "Sigue creciendo",
     },
   ],
@@ -257,7 +273,7 @@ window.PORTFOLIO = {
     {
       group: "Cloud, redes e infraestructura",
       items: [
-        { name: "Cloud & DevOps", org: "Decide Soluciones SL", year: "En curso · fin previsto en 2027", ongoing: true },
+        { name: "Cloud & DevOps", org: "Decide Soluciones SL", year: "2026" },
         { name: "CCNA: Introduction to Networks", org: "Cisco", year: "2025" },
         { name: "CCNA: Switching, Routing and Wireless Essentials", org: "Cisco", year: "2025" },
         { name: "CCNA: Enterprise Networking, Security, and Automation", org: "Cisco", year: "2025" },
@@ -278,24 +294,24 @@ window.PORTFOLIO = {
   stack: [
     { group: "Cloud", items: [
       { id: "oci", name: "OCI", full: "Oracle Cloud Infrastructure", used: ["datos", "demand"], desc: "Despliegue completo y prácticamente autónomo de una solución de previsión de la demanda con OCI Data Science (Jobs, Pipelines y Schedules), Object Storage, Autonomous Database e IAM." },
-      { id: "gcp", name: "GCP", full: "Google Cloud Platform", used: ["cloud", "mcp"], desc: "Despliegue de la infraestructura del servidor MCP (Cloud Run, Cloud Storage e IAM) mediante Terraform." },
+      { id: "gcp", name: "GCP", full: "Google Cloud Platform", used: ["cloud", "mcp"], desc: "Diseño y despliegue desde cero del {{mcp}}: Cloud Run (Services y Jobs), Cloud Storage, Vertex AI, Workflows y Cloud Scheduler, Cloud Logging y Monitoring, Artifact Registry, Cloud Build e IAM, todo mediante Terraform." },
       { id: "azure", name: "Azure", full: "Microsoft Azure", used: ["datos"], desc: "Primeros pasos en el desarrollo de una solución basada en un agente de IA." },
       { id: "paas", name: "Render · TiDB", full: "Render y TiDB Cloud", used: ["acm"], desc: "Publicación de {{acm}}: backend en un contenedor Docker y frontend estático en Render, base de datos gestionada en TiDB Cloud y despliegue descrito como código, con la configuración y los secretos en variables de entorno." },
     ]},
     { group: "Infraestructura como código", items: [
-      { id: "terraform", name: "Terraform", used: ["cloud", "mcp"], desc: "Definición y despliegue como código de la infraestructura cloud del servidor MCP en GCP (Cloud Run, buckets de Cloud Storage y permisos IAM)." },
+      { id: "terraform", name: "Terraform", used: ["cloud", "mcp"], desc: "Toda la infraestructura del {{mcp}} en GCP definida y desplegada como código: servicios y jobs de Cloud Run, almacenamiento, actualización nocturna, auditoría, alertas y permisos IAM." },
     ]},
     { group: "Seguridad e identidades", items: [
-      { id: "iam", name: "IAM · mínimo privilegio", used: ["demand", "mcp"], desc: "Diseño de políticas IAM en OCI que conceden únicamente los permisos imprescindibles para cada función." },
-      { id: "sso", name: "SSO", full: "SSO y control de accesos", used: ["mcp"], desc: "Integración de inicio de sesión único y programación de la gestión de permisos por usuario en el servidor MCP (en desarrollo)." },
+      { id: "iam", name: "IAM · mínimo privilegio", used: ["demand", "mcp"], desc: "Diseño de políticas IAM en OCI ({{demand}}) y de una cuenta de servicio por componente en GCP ({{mcp}}) que conceden únicamente los permisos imprescindibles para cada función." },
+      { id: "sso", name: "SSO", full: "SSO y control de accesos", used: ["mcp"], desc: "Inicio de sesión único con Microsoft Entra ID (OAuth 2.0 con PKCE) y permisos de lectura y escritura por usuario en el {{mcp}}, aplicados dentro de la propia búsqueda y gestionados desde un portal de administración con auditoría." },
       { id: "appsec", name: "Seguridad web", full: "Seguridad de aplicaciones web", used: ["acm"], desc: "Autenticación con JWT, contraseñas con BCrypt, límites de intentos, CSP estricta y permisos por rol en {{acm}}, revisado con una prueba de penetración antes de publicarlo." },
     ]},
     { group: "Contenedores y sistemas", items: [
-      { id: "docker", name: "Docker", used: ["acm"], desc: "Contenedor del backend de {{acm}} para su despliegue en Render: imagen multi-stage, ejecución con un usuario sin privilegios y JVM ajustada a 512 MB de memoria." },
+      { id: "docker", name: "Docker", used: ["acm", "mcp"], desc: "Contenedor del backend de {{acm}} para su despliegue en Render (imagen multi-stage, usuario sin privilegios y JVM ajustada a 512 MB) e imágenes del {{mcp}} construidas con Cloud Build y desplegadas en Cloud Run." },
       { id: "linux", name: "Linux · Bash", full: "Linux (Ubuntu) y Bash", used: [], desc: "Despliegue y administración de máquinas virtuales Ubuntu en entorno local para trabajar con sistemas Linux y la terminal Bash." },
     ]},
     { group: "Lenguajes", items: [
-      { id: "python", name: "Python", used: ["datos", "cloud", "demand"], desc: "Lenguaje de programación usado durante mis prácticas, tanto curriculares como extracurriculares." },
+      { id: "python", name: "Python", used: ["datos", "cloud", "demand", "mcp"], desc: "Lenguaje de programación usado durante mis prácticas, tanto curriculares como extracurriculares." },
       { id: "java", name: "Java", used: ["upm", "acm"], desc: "Lenguaje de programación principal en la carrera y en el backend de mi Trabajo de Fin de Grado ({{acm}})." },
       { id: "sql", name: "SQL", used: ["upm", "demand", "acm"], desc: "Usado a lo largo de toda la carrera para comunicarse con las bases de datos." },
     ]},
@@ -322,10 +338,10 @@ window.PORTFOLIO = {
   policies: [
     { action: "perseverancia:*", name: "Perseverancia y orientación a resultados", text: "Termino lo que empiezo a pesar de los obstáculos.", proof: "Desplegué un proyecto completo en OCI prácticamente sin ayuda ({{demand}}), seguí mejorando mi TFG tras entregarlo hasta publicarlo en internet ({{acm}}) y llevo más de 7 años en el mismo club." },
     { action: "aprendizaje:*", name: "Aprendizaje continuo y curiosidad técnica", text: "Me actualizo de forma constante, tanto por vía formal como autodidacta.", proof: "Formación complementaria (Coursera, Cisco, Santander, cursos internos) y el paso de la ciencia de datos a la arquitectura cloud." },
-    { action: "creatividad:ResolverProblemas", name: "Creatividad aplicada a la resolución de problemas", text: "Busco soluciones y enfoques nuevos.", proof: "El {{mcp}} para consultas contra un LLM, y este mismo portfolio." },
+    { action: "creatividad:ResolverProblemas", name: "Creatividad aplicada a la resolución de problemas", text: "Busco soluciones y enfoques nuevos.", proof: "El {{mcp}}, que permite preguntar en lenguaje natural a la documentación de la empresa, y este mismo portfolio." },
     { action: "equipo:Liderar", name: "Liderazgo y trabajo en equipo", text: "Motivo a un grupo hacia un objetivo común cuidando las relaciones.", proof: "Entrenador de bádminton de grupos de niños y de alumnos de secundaria." },
-    { action: "comunicacion:Explicar", name: "Comunicación", text: "Explico conceptos complejos de forma sencilla.", proof: "Profesor particular de matemáticas y entrenador." },
-    { action: "seguridad:MinimoPrivilegio", name: "Prudencia y rigor en seguridad", text: "Tomo decisiones con cautela y evalúo los riesgos antes de actuar.", proof: "En {{demand}}, en lugar de conceder políticas amplias, definimos las mínimas que nos permitían cumplir nuestra función. En el {{mcp}}, diseño del control de accesos vía SSO para que cada persona acceda solo a lo que necesita. Y antes de publicar {{acm}}, lo sometí a una prueba de penetración." },
+    { action: "comunicacion:Explicar", name: "Comunicación", text: "Explico conceptos complejos de forma sencilla.", proof: "Profesor particular de matemáticas y entrenador. En la empresa, presentaciones semanales de avances ante el equipo y la presentación del {{mcp}} a todo el equipo." },
+    { action: "seguridad:MinimoPrivilegio", name: "Prudencia y rigor en seguridad", text: "Tomo decisiones con cautela y evalúo los riesgos antes de actuar.", proof: "En {{demand}}, en lugar de conceder políticas amplias, definimos las mínimas que nos permitían cumplir nuestra función. En el {{mcp}}, inicio de sesión único y permisos por usuario para que cada persona vea solo la documentación que le corresponde. Y antes de publicar {{acm}}, lo sometí a una prueba de penetración." },
     { action: "equipo:BuenAmbiente", name: "Cercanía y sentido del humor", text: "Contribuyo a un buen ambiente de trabajo en el equipo.", proof: "Es mi fortaleza nº 1 en el test VIA. Si abres la consola y pruebas <code>terraform destroy</code>, lo compruebas." },
   ],
 };

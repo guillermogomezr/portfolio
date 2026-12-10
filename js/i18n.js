@@ -37,6 +37,7 @@ window.PORTFOLIO_UI = {
     ring: "Ingeniero informático · UPM 2026 · Arquitecto cloud · ",
     now: "Ahora",
     inProgress: "En curso",
+    available: "Disponible",
     location: "Ubicación",
     mobility: "Movilidad",
     languages: "Idiomas",
@@ -106,16 +107,18 @@ window.PORTFOLIO_UI = {
       consume: "consumo periódico",
       client: "Cliente", clientSub: "previsiones listas, sin intervención manual",
       sideDemand: ["Conda personalizado · Object Storage", "Grupos dinámicos", "Políticas IAM de mínimo privilegio"],
-      tagMcp: "Arquitectura · en construcción",
-      user: "Usuario",
-      login: "inicio de sesión",
-      ssoSub: "autenticación del usuario",
-      idPerms: "identidad + permisos",
+      tagMcp: "Arquitectura · simplificada",
+      user: "Asistente de IA",
+      userSub: "la persona pregunta en lenguaje natural",
+      login: "inicio de sesión único",
+      ssoSub: "identidad de la empresa",
+      idPerms: "token + permisos del usuario",
       runTitle: "Cloud Run · Servidor MCP",
-      runSub: "gestión de permisos: a qué recursos accede cada usuario",
+      runSub: "búsqueda híbrida filtrada por permisos",
       query: "consulta",
-      llmSub: "responde a las consultas",
-      sideMcp: ["Cloud Storage", "IAM", "Toda la infraestructura en Terraform"],
+      kbTitle: "Wiki de documentación",
+      kbSub: "Cloud Storage + embeddings de Vertex AI",
+      sideMcp: ["Actualización nocturna: Cloud Scheduler + Workflows", "Portal de permisos y auditoría", "Toda la infraestructura en Terraform"],
     },
 
     readEyebrow: "Currículum · versión en texto",
@@ -144,7 +147,8 @@ window.PORTFOLIO_UI = {
       "module.proyectos.a_critical_mind: Creation complete [en producción]",
       "module.experiencia.cientifico_datos: Creation complete [06/2026]",
       "module.proyectos.demand_forecast: Creation complete [4 pipelines]",
-      "module.experiencia.arquitecto_cloud_jr: Still creating… [en curso]",
+      "module.experiencia.arquitecto_cloud_jr: Creation complete [12/2026]",
+      "module.proyectos.servidor_mcp: Creation complete [en uso]",
     ],
 
     con: {
@@ -182,11 +186,11 @@ window.PORTFOLIO_UI = {
       plan: `<span class="c-dim">Refreshing state…</span>
 Terraform will perform the following actions:
 
-  <span class="c-warn">~</span> module.experiencia.arquitecto_cloud_jr
+  <span class="c-warn">~</span> module.perfil.guillermo
       nivel       = "junior" <span class="c-warn">-></span> "(known after apply)"
       aprendiendo = ["AWS", "CI/CD", "certificaciones oficiales"]
 
-  <span class="c-acc">+</span> module.proyectos.servidor_mcp  <span class="c-dim">(en desarrollo)</span>
+  <span class="c-acc">+</span> module.proyectos.siguiente_reto  <span class="c-dim">(¿en tu empresa?)</span>
 
 <b>Plan:</b> 1 to add, 1 to change, 0 to destroy.`,
       reapply: "Aplicando de nuevo el plano…",
@@ -243,6 +247,7 @@ Siguiente paso → ${mail}`,
     ring: "Computer engineer · UPM 2026 · Cloud architect · ",
     now: "Now",
     inProgress: "Ongoing",
+    available: "Available",
     location: "Location",
     mobility: "Mobility",
     languages: "Languages",
@@ -312,16 +317,18 @@ Siguiente paso → ${mail}`,
       consume: "periodic consumption",
       client: "Client", clientSub: "forecasts ready, no manual intervention",
       sideDemand: ["Custom Conda · Object Storage", "Dynamic groups", "Least-privilege IAM policies"],
-      tagMcp: "Architecture · under construction",
-      user: "User",
-      login: "sign-in",
-      ssoSub: "user authentication",
-      idPerms: "identity + permissions",
+      tagMcp: "Architecture · simplified",
+      user: "AI assistant",
+      userSub: "the person asks in natural language",
+      login: "single sign-on",
+      ssoSub: "company identity",
+      idPerms: "token + user permissions",
       runTitle: "Cloud Run · MCP Server",
-      runSub: "permission management: which resources each user can access",
+      runSub: "hybrid search filtered by permissions",
       query: "query",
-      llmSub: "answers the queries",
-      sideMcp: ["Cloud Storage", "IAM", "All infrastructure in Terraform"],
+      kbTitle: "Documentation wiki",
+      kbSub: "Cloud Storage + Vertex AI embeddings",
+      sideMcp: ["Nightly update: Cloud Scheduler + Workflows", "Permissions portal and auditing", "All infrastructure in Terraform"],
     },
 
     readEyebrow: "CV · text version",
@@ -350,7 +357,8 @@ Siguiente paso → ${mail}`,
       "module.projects.a_critical_mind: Creation complete [live]",
       "module.experience.data_scientist: Creation complete [06/2026]",
       "module.projects.demand_forecast: Creation complete [4 pipelines]",
-      "module.experience.jr_cloud_architect: Still creating… [ongoing]",
+      "module.experience.jr_cloud_architect: Creation complete [12/2026]",
+      "module.projects.mcp_server: Creation complete [in use]",
     ],
 
     con: {
@@ -388,11 +396,11 @@ Siguiente paso → ${mail}`,
       plan: `<span class="c-dim">Refreshing state…</span>
 Terraform will perform the following actions:
 
-  <span class="c-warn">~</span> module.experience.jr_cloud_architect
+  <span class="c-warn">~</span> module.profile.guillermo
       level    = "junior" <span class="c-warn">-></span> "(known after apply)"
       learning = ["AWS", "CI/CD", "official certifications"]
 
-  <span class="c-acc">+</span> module.projects.mcp_server  <span class="c-dim">(in development)</span>
+  <span class="c-acc">+</span> module.projects.next_challenge  <span class="c-dim">(at your company?)</span>
 
 <b>Plan:</b> 1 to add, 1 to change, 0 to destroy.`,
       reapply: "Applying the blueprint again…",

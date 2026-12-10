@@ -173,7 +173,7 @@
       <div class="hero__side">
         ${stamp}
         <dl class="spec">
-          <dt>${L.now}</dt><dd><span class="run"><span class="chip chip--running">${L.inProgress}</span> ${esc(C.currentCompany)}</span></dd>
+          <dt>${L.now}</dt><dd><span class="run"><span class="chip chip--running">${L.available}</span> ${esc(C.seeking)}</span></dd>
           <dt>${L.location}</dt><dd>${esc(C.location)}</dd>
           <dt>${L.mobility}</dt><dd>${esc(C.availabilityShort)}</dd>
           <dt>${L.languages}</dt><dd>${langs}</dd>
@@ -387,14 +387,14 @@
         <div class="flow__side">${F().sideDemand.map((x) => `<span>${x}</span>`).join("")}</div>
       </div>`,
     mcp: () => `
-      <div class="flow flow--building"><span class="flow__tag">${F().tagMcp}</span>
-        ${flowStep("user", F().user, "")}
+      <div class="flow"><span class="flow__tag">${F().tagMcp}</span>
+        ${flowStep("llm", F().user, F().userSub)}
         ${flowArrow(F().login)}
-        ${flowStep("key", "SSO", F().ssoSub)}
+        ${flowStep("key", "Microsoft Entra ID", F().ssoSub)}
         ${flowArrow(F().idPerms)}
         ${flowStep("run", F().runTitle, F().runSub)}
         ${flowArrow(F().query)}
-        ${flowStep("llm", "LLM", F().llmSub)}
+        ${flowStep("database", F().kbTitle, F().kbSub)}
         <div class="flow__side">${F().sideMcp.map((x) => `<span>${x}</span>`).join("")}</div>
       </div>`,
   };
@@ -432,7 +432,7 @@
         return `${head(n)}
           ${sec(L.secAbout, `<p class="insp__lead">${esc(P.about)}</p>`)}
           ${sec(L.secCard, `<dl class="spec" style="max-width:none">
-            <dt>${L.role}</dt><dd>${esc(C.role)} · ${esc(C.currentCompany)}</dd>
+            <dt>${L.role}</dt><dd>${esc(C.role)}</dd>
             <dt>${L.location}</dt><dd>${esc(C.location)}</dd>
             <dt>${L.mobility}</dt><dd>${esc(C.availability)}</dd>
             <dt>${L.languages}</dt><dd>${C.languages.map((l) => `${esc(l.name)} (${esc(l.level)})`).join(" · ")}</dd>
@@ -673,7 +673,7 @@
 
   const CMDS = {
     help() { print(L.con.help); },
-    whoami() { print(`<span class="c-acc">${esc(C.name)}</span> · ${esc(C.role)} ${L.con.at} ${esc(C.currentCompany)}\n${esc(C.tagline)}`); },
+    whoami() { print(`<span class="c-acc">${esc(C.name)}</span> · ${esc(C.role)} · ${esc(C.seeking)}\n${esc(C.tagline)}`); },
     ls() {
       const rows = TOUR.map((k) => {
         const slug = slugOf(k);

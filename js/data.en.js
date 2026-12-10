@@ -16,6 +16,7 @@
 window.PORTFOLIO_EN = {
   config: {
     role: "Junior Cloud Architect",
+    seeking: "open to new cloud and DevOps challenges",
     tagline:
       "Computer engineer, always learning, focused on designing and deploying automated, secure and scalable cloud solutions.",
     location: "Rivas-Vaciamadrid (Madrid, Spain)",
@@ -29,7 +30,7 @@ window.PORTFOLIO_EN = {
   },
 
   about:
-    "I am a computer engineer from the Universidad Politécnica de Madrid and I currently work as a junior cloud architect at Decide Soluciones SL. During my internship I deployed, almost single-handedly, a complete demand forecasting solution on Oracle Cloud Infrastructure, from process automation to access management under the principle of least privilege. I am persistent and curious, and I enjoy explaining complex things simply, something I have developed over more than seven years as a badminton coach. I want to keep growing as a cloud architect or DevOps engineer, taking on new challenges in the cloud and going deeper into infrastructure as code with Terraform and the wider cloud ecosystem.",
+    "I am a computer engineer from the Universidad Politécnica de Madrid and I have worked as a junior cloud architect at Decide Soluciones SL, where I designed and took to production from scratch an AI assistant over the company's technical documentation on Google Cloud. Before that, during my data science internship, I deployed, almost single-handedly, a complete demand forecasting solution on Oracle Cloud Infrastructure, from process automation to access management under the principle of least privilege. I am persistent and curious, and I enjoy explaining complex things simply, something I have developed over more than seven years as a badminton coach. I want to keep growing as a cloud architect or DevOps engineer, taking on new challenges in the cloud and going deeper into infrastructure as code with Terraform and the wider cloud ecosystem.",
 
   nodes: [
     {
@@ -74,11 +75,11 @@ window.PORTFOLIO_EN = {
       title: "Jr. Cloud Architect",
       fullTitle: "Junior Cloud Architect",
       type: "Extracurricular internship",
-      statusText: "In progress",
-      note: "right here, right now",
+      statusText: "Completed",
       bullets: [
-        "In progress: this will be completed at the end of the internship.",
-        "Current project: {{mcp}}",
+        "Designed and built from scratch an AI assistant over the company's technical documentation, deployed on Google Cloud with Terraform, with single sign-on and per-user permissions (see the {{mcp}} project).",
+        "Weekly progress presentations to the team, where everyone's latest work was shown each week: a very rewarding experience that has made me comfortable presenting to different audiences.",
+        "Learned the right way to run a project from start to finish: documented architecture decisions, versioning, infrastructure as code and documentation for whoever maintains it next.",
       ],
     },
     {
@@ -132,13 +133,33 @@ window.PORTFOLIO_EN = {
     {
       id: "mcp",
       title: "MCP Server",
-      sub: "Queries against an LLM",
-      statusText: "In development",
-      note: "under construction",
-      long: "MCP Server for Queries against an LLM",
+      sub: "AI assistant over the documentation",
+      statusText: "In use",
+      note: "from scratch to production",
+      long: "MCP Server: an AI Assistant over the Company's Technical Documentation",
+      problem:
+        "The company's technical documentation was centralised in an internal wiki. Finding anything meant searching by hand through thousands of pages, and the need was to ask it questions directly, in natural language and without writing code, from the AI assistant the team already uses. On top of that, part of the documentation is confidential and not everyone may see it.",
+      solution:
+        "An MCP server deployed on Google Cloud Platform that connects the AI assistant to that documentation: it searches by keyword and by meaning, answers like an expert while citing its sources, and only uses what the person asking is allowed to see. It includes a web wiki to read, search, edit and create documentation without AI, and it updates itself every night.",
       role:
-        "In development: SSO authentication and a permission management system that decides which resources each user can access, which I am programming myself.",
-      result: "The full write-up will be added once the project is finished.",
+        "My own project, which I designed and built from scratch, from the initial analysis to going live. My supervisor guided me in choosing the technologies and instilled good practices and an orderly way of working; the design, development, deployment and rollout were all done by me. Beyond delivering it, I have learned a great deal about how to run a project properly from start to finish.",
+      did: [
+        "<b>Architecture design</b> on Google Cloud based on the need, with every technical decision recorded and justified in an ADR (Architecture Decision Record).",
+        "<b>Documentation ingestion:</b> a pipeline that brings in the wiki's documentation, cleans it, checks its quality and splits it with a custom chunker adapted to its structure.",
+        "<b>Hybrid search:</b> by keyword (BM25) and by meaning (embeddings with Vertex AI), combined with RRF fusion. I chose it by evaluating a set of 50 questions with known answers, and it got all 50 right.",
+        "<b>Infrastructure as code with Terraform</b> on GCP (Madrid region): Cloud Run Services for the server and the portal, Cloud Run Jobs for ingestion and indexing, and automatic nightly updates with Cloud Scheduler and Workflows.",
+        "<b>Security:</b> single sign-on with Microsoft Entra ID (OAuth 2.0 with PKCE), per-user read and write permissions enforced inside the search itself (what someone cannot see is never even searched), one service account per component with least privilege, and no stored secrets.",
+        "<b>Permissions portal</b> where the responsible team assigns each person the documentation they can read or edit, with every query, access and change audited in Cloud Logging and email alerts.",
+        "<b>Web wiki and collaborative writing:</b> documentation can be read, searched, edited and created from the browser or from the AI itself, with drafts reviewed by their author, a visual editor and locking so that two people never edit the same page at once.",
+        "<b>A Claude skill</b> that teaches it how to work with the tool: when to look up the documentation without being asked, how to cite its sources and how to save or publish new documentation.",
+        "<b>Meetings with the team</b> to gather requirements, review progress and agree on next steps, and <b>coordination with the support and security teams</b> to register the application in Entra ID and manage access to the documentation.",
+        "<b>Billing control</b> of the project's cloud costs to stay within budget.",
+        "<b>Project documentation</b> in three documents (architecture, user manual and evolution guide) in HTML format.",
+      ],
+      stackText: ["Python", "MCP (FastMCP)", "SQLite FTS5", "Vertex AI", "Cloud Run (Services and Jobs)", "Cloud Storage", "Cloud Scheduler", "Workflows", "Cloud Logging and Monitoring", "Artifact Registry", "Cloud Build", "IAM", "Terraform", "Docker", "Microsoft Entra ID (OAuth 2.0)"],
+      result:
+        "A tool in use within the company: the AI assistant answers over more than 25,000 pages of documentation while citing its sources, and each person sees only what they are entitled to. I presented it to the whole team and it was very well received, and although it was a long piece of work, I managed to finish everything I wanted with a high degree of usability and a very modest cloud cost.",
+      privateNote: "The code is not public (internal project). The diagram is simplified.",
     },
     {
       id: "upm",
@@ -150,7 +171,7 @@ window.PORTFOLIO_EN = {
     {
       id: "cursos",
       title: "Continuous learning",
-      meta: "8 objects · 1 uploading",
+      meta: "8 objects",
       statusText: "Still growing",
     },
   ],
@@ -168,7 +189,7 @@ window.PORTFOLIO_EN = {
   courses: [
     {
       group: "Cloud, networking and infrastructure",
-      items: [{ year: "In progress · expected 2027" }, {}, {}, {}],
+      items: [{}, {}, {}, {}],
     },
     {
       group: "Artificial intelligence and data",
@@ -178,20 +199,20 @@ window.PORTFOLIO_EN = {
   stack: [
     { group: "Cloud", items: [
       { id: "oci", desc: "Complete, almost single-handed deployment of a demand forecasting solution with OCI Data Science (Jobs, Pipelines and Schedules), Object Storage, Autonomous Database and IAM." },
-      { id: "gcp", desc: "Deployment of the MCP server infrastructure (Cloud Run, Cloud Storage and IAM) with Terraform." },
+      { id: "gcp", desc: "Designed and deployed the {{mcp}} from scratch: Cloud Run (Services and Jobs), Cloud Storage, Vertex AI, Workflows and Cloud Scheduler, Cloud Logging and Monitoring, Artifact Registry, Cloud Build and IAM, all with Terraform." },
       { id: "azure", desc: "First steps building a solution based on an AI agent." },
       { id: "paas", full: "Render and TiDB Cloud", desc: "Publishing {{acm}}: the backend in a Docker container and the static frontend on Render, a managed database on TiDB Cloud, and the deployment defined as code, with configuration and secrets in environment variables." },
     ]},
     { group: "Infrastructure as code", items: [
-      { id: "terraform", desc: "Defining and deploying the MCP server's cloud infrastructure on GCP as code (Cloud Run, Cloud Storage buckets and IAM permissions)." },
+      { id: "terraform", desc: "All of the {{mcp}} infrastructure on GCP defined and deployed as code: Cloud Run services and jobs, storage, nightly updates, auditing, alerts and IAM permissions." },
     ]},
     { group: "Security and identity", items: [
-      { id: "iam", name: "IAM · least privilege", desc: "Designing IAM policies on OCI that grant only the permissions each role strictly needs." },
-      { id: "sso", full: "SSO and access control", desc: "Integrating single sign-on and programming per-user permission management in the MCP server (in development)." },
+      { id: "iam", name: "IAM · least privilege", desc: "Designing IAM policies on OCI ({{demand}}) and one service account per component on GCP ({{mcp}}) that grant only the permissions each role strictly needs." },
+      { id: "sso", full: "SSO and access control", desc: "Single sign-on with Microsoft Entra ID (OAuth 2.0 with PKCE) and per-user read and write permissions in the {{mcp}}, enforced inside the search itself and managed from an audited admin portal." },
       { id: "appsec", name: "Web security", full: "Web application security", desc: "JWT authentication, BCrypt passwords, rate limiting, a strict CSP and role-based permissions in {{acm}}, checked with a penetration test before going live." },
     ]},
     { group: "Containers and systems", items: [
-      { id: "docker", desc: "Containerising the {{acm}} backend for deployment on Render: a multi-stage image, running as a non-root user, with the JVM tuned for 512 MB of memory." },
+      { id: "docker", desc: "Containerising the {{acm}} backend for deployment on Render (multi-stage image, non-root user, JVM tuned for 512 MB) and building the {{mcp}} images with Cloud Build for Cloud Run." },
       { id: "linux", full: "Linux (Ubuntu) and Bash", desc: "Deploying and managing Ubuntu virtual machines locally to work with Linux systems and the Bash shell." },
     ]},
     { group: "Languages", items: [
@@ -222,10 +243,10 @@ window.PORTFOLIO_EN = {
   policies: [
     { action: "perseverance:*", name: "Perseverance and results orientation", text: "I finish what I start, despite the obstacles.", proof: "I deployed a complete project on OCI almost single-handedly ({{demand}}), kept improving my thesis after submitting it until it went live ({{acm}}), and have been at the same club for more than 7 years." },
     { action: "learning:*", name: "Continuous learning and technical curiosity", text: "I keep myself up to date, through both formal training and self-study.", proof: "Complementary training (Coursera, Cisco, Santander, in-house courses) and the move from data science to cloud architecture." },
-    { action: "creativity:SolveProblems", name: "Creativity applied to problem solving", text: "I look for new solutions and approaches.", proof: "The {{mcp}} for queries against an LLM, and this very portfolio." },
+    { action: "creativity:SolveProblems", name: "Creativity applied to problem solving", text: "I look for new solutions and approaches.", proof: "The {{mcp}}, which lets people ask the company's documentation questions in natural language, and this very portfolio." },
     { action: "team:Lead", name: "Leadership and teamwork", text: "I motivate a group towards a common goal while looking after relationships.", proof: "Badminton coach for groups of children and secondary school students." },
-    { action: "communication:Explain", name: "Communication", text: "I explain complex concepts in a simple way.", proof: "Private maths tutor and coach." },
-    { action: "security:LeastPrivilege", name: "Prudence and rigour in security", text: "I make decisions carefully and assess the risks before acting.", proof: "In {{demand}}, instead of granting broad policies, we defined the minimum ones we needed to do our job. In the {{mcp}}, I am designing SSO-based access control so that each person can access only what they need. And before publishing {{acm}}, I put it through a penetration test." },
+    { action: "communication:Explain", name: "Communication", text: "I explain complex concepts in a simple way.", proof: "Private maths tutor and coach. At work, weekly progress presentations to the team and presenting the {{mcp}} to the whole team." },
+    { action: "security:LeastPrivilege", name: "Prudence and rigour in security", text: "I make decisions carefully and assess the risks before acting.", proof: "In {{demand}}, instead of granting broad policies, we defined the minimum ones we needed to do our job. In the {{mcp}}, single sign-on and per-user permissions so that each person sees only the documentation they are entitled to. And before publishing {{acm}}, I put it through a penetration test." },
     { action: "team:GoodVibes", name: "Approachability and sense of humour", text: "I help create a good atmosphere in the team.", proof: "It is my number one strength in the VIA survey. Open the console and try <code>terraform destroy</code> to see for yourself." },
   ],
 };
