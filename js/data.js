@@ -301,6 +301,9 @@ window.PORTFOLIO = {
     { group: "Infraestructura como código", items: [
       { id: "terraform", name: "Terraform", used: ["cloud", "mcp"], desc: "Toda la infraestructura del {{mcp}} en GCP definida y desplegada como código: servicios y jobs de Cloud Run, almacenamiento, actualización nocturna, auditoría, alertas y permisos IAM." },
     ]},
+    { group: "Control de versiones", items: [
+      { id: "git", name: "Git", used: ["cloud", "mcp", "acm"], desc: "Control de versiones en todos mis proyectos: GitLab en el {{mcp}}, con ramas de trabajo, versionado SemVer y CHANGELOG, y GitHub en mis proyectos personales, como {{acm}} y este portfolio." },
+    ]},
     { group: "Seguridad e identidades", items: [
       { id: "iam", name: "IAM · mínimo privilegio", used: ["demand", "mcp"], desc: "Diseño de políticas IAM en OCI ({{demand}}) y de una cuenta de servicio por componente en GCP ({{mcp}}) que conceden únicamente los permisos imprescindibles para cada función." },
       { id: "sso", name: "SSO", full: "SSO y control de accesos", used: ["mcp"], desc: "Inicio de sesión único con Microsoft Entra ID (OAuth 2.0 con PKCE) y permisos de lectura y escritura por usuario en el {{mcp}}, aplicados dentro de la propia búsqueda y gestionados desde un portal de administración con auditoría." },

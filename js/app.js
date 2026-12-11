@@ -946,7 +946,7 @@
     setData();
     applyStatic();
     renderAll();
-    applyCvLinks();
+    checkCv();
     if (activeTech && techById[activeTech]) setFilter(activeTech); else setFilter(null);
     if (mode === "plano") requestAnimationFrame(drawWires);
     if (!insp.hidden && currentKey) { const k = currentKey; currentKey = null; openPanel(k); }

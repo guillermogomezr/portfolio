@@ -16,6 +16,7 @@
 window.PORTFOLIO_EN = {
   config: {
     role: "Junior Cloud Architect",
+    cvPdf: "assets/cv-guillermo-gomez-rivas-en.pdf",
     seeking: "open to new cloud and DevOps challenges",
     tagline:
       "Computer engineer, always learning, focused on designing and deploying automated, secure and scalable cloud solutions.",
@@ -205,6 +206,9 @@ window.PORTFOLIO_EN = {
     ]},
     { group: "Infrastructure as code", items: [
       { id: "terraform", desc: "All of the {{mcp}} infrastructure on GCP defined and deployed as code: Cloud Run services and jobs, storage, nightly updates, auditing, alerts and IAM permissions." },
+    ]},
+    { group: "Version control", items: [
+      { id: "git", desc: "Version control in all my projects: GitLab for the {{mcp}}, with feature branches, SemVer versioning and a CHANGELOG, and GitHub for my personal projects, such as {{acm}} and this portfolio." },
     ]},
     { group: "Security and identity", items: [
       { id: "iam", name: "IAM · least privilege", desc: "Designing IAM policies on OCI ({{demand}}) and one service account per component on GCP ({{mcp}}) that grant only the permissions each role strictly needs." },
