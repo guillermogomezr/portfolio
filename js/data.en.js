@@ -98,7 +98,7 @@ window.PORTFOLIO_EN = {
         "<b>Legal and regulatory study:</b> rights over audiovisual material and personal data protection.",
         "<b>Analysis and design:</b> requirements, a three-tier client-server architecture and database modelling (ER and EER diagrams).",
         "<b>Full-stack development:</b> a Java backend with Spring Boot (entities, repositories, services and a REST API returning JSON) and an accessible, mobile-friendly frontend in HTML5, CSS3 and JavaScript with ES modules.",
-        "<b>Going live:</b> the backend runs in a Docker container (multi-stage image, non-root user and a JVM tuned for 512 MB) on Render, the frontend as a static site, and the database is managed on TiDB Cloud (MySQL-compatible), with the deployment defined as code and secrets kept out of the repository.",
+        "<b>Going live:</b> the backend runs in a Docker container on Render, the frontend as a static site, and the database is managed on TiDB Cloud, with the deployment defined as code and secrets kept out of the repository.",
         "<b>Security:</b> JWT authentication, BCrypt-hashed passwords, rate limits on sign-ins and sign-ups, a strict Content Security Policy (CSP), and a penetration test before going live.",
         "<b>Admin panel</b> with two permission levels (admin and super admin): reviewing critics' applications and their CVs, managing the catalogue and user accounts, and an audit log of every action.",
         "<b>New features:</b> a catalogue of more than 8,000 films imported from the TMDB API (replacing the original web scraping), search with suggestions and combinable filters, user profiles, guest mode and GDPR compliance (consent, editing and deleting your own account).",
