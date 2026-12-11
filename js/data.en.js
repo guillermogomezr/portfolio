@@ -101,7 +101,7 @@ window.PORTFOLIO_EN = {
         "<b>Going live:</b> the backend runs in a Docker container on Render, the frontend as a static site, and the database is managed on TiDB Cloud, with the deployment defined as code and secrets kept out of the repository.",
         "<b>Security:</b> JWT authentication, BCrypt-hashed passwords, rate limits on sign-ins and sign-ups, a strict Content Security Policy (CSP), and a penetration test before going live.",
         "<b>Admin panel</b> with two permission levels (admin and super admin): reviewing critics' applications and their CVs, managing the catalogue and user accounts, and an audit log of every action.",
-        "<b>New features:</b> a catalogue of more than 8,000 films imported from the TMDB API (replacing the original web scraping), search with suggestions and combinable filters, user profiles, guest mode and GDPR compliance (consent, editing and deleting your own account).",
+        "<b>New features:</b> a catalogue of more than 8,500 films imported from the TMDB API (replacing the original web scraping), search with suggestions and combinable filters, user profiles, guest mode and GDPR compliance (consent, editing and deleting your own account).",
         "<b>Testing:</b> API tests with Postman, frontend–backend integration tests and usability tests with real users for each profile; later, JUnit unit tests and automated end-to-end tests with Playwright.",
       ],
       stackText: ["Java 21", "Spring Boot", "Spring Security (JWT)", "MySQL", "TiDB Cloud", "Docker", "Render", "REST API", "TMDB API", "HTML5", "CSS3", "JavaScript", "Postman", "JUnit", "Playwright"],
